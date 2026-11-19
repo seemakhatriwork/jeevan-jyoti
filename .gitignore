@@ -40,3 +40,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Prior local drafts and runtime secrets
+/.legacy-local/
+.env

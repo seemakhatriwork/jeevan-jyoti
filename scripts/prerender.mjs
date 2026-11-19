@@ -1,0 +1,44 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { contentPages, renderPage } = require('../dist/server/main.js');
+const root = resolve('dist/jeevan-jyoti');
+const shell = resolve('dist/server/index.shell.html');
+let template;
+try {
+  template = await readFile(shell, 'utf8');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+  template = await readFile(resolve(root,'index.html'), 'utf8');
+  if (!template.includes('<app-root></app-root>')) throw new Error('Run npm run build to generate a fresh browser shell.');
+  await writeFile(shell, template);
+}
+const origin = process.env.JJ_PUBLIC_ORIGIN ? new URL(process.env.JJ_PUBLIC_ORIGIN).origin : '';
+if (origin && !origin.startsWith('https:')) throw new Error('JJ_PUBLIC_ORIGIN must use HTTPS.');
+const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const paths = ['', 'contact', ...Object.keys(contentPages), '404'];
+const indexable = path => !['thanks','404'].includes(path);
+const homeDescription = 'Jeevan Jyoti metal shining powder from Shree Dev Industries, Beawar. Order, bulk and dealership enquiries across India and Nepal.';
+const organization = { '@type':'Organization', name:'Shree Dev Industries', url:origin+'/', telephone:'+919928937111', email:'shreedevbwr@gmail.com', address:{'@type':'PostalAddress',streetAddress:'First Floor, Khasra No. 693/306, Behind Dungari Mata Mandir, Village Mediya, Makreda Road', addressLocality:'Beawar',addressRegion:'Rajasthan',postalCode:'305901',addressCountry:'IN'} };
+for (const path of paths) {
+  const url = '/' + path;
+  const absolute = origin + url;
+  const description = contentPages[path]?.description ?? (path === 'contact' ? 'Request an order, bulk quote or dealership from Shree Dev Industries.' : homeDescription);
+  const schema = origin && (path === '' ? organization : path === 'product' ? {
+    '@type':'Product', name:'Jeevan Jyoti Shining Powder', description, image:origin+'/assets/images/pouch1.png',
+    brand:{'@type':'Brand',name:'Jeevan Jyoti'}, manufacturer:organization
+  } : null);
+  const tags = (origin && indexable(path) ? `<link rel="canonical" href="${escape(absolute)}"><meta property="og:url" content="${escape(absolute)}"><meta property="og:image" content="${escape(origin+'/assets/images/pouch1.png')}">` : '<meta name="robots" content="noindex,nofollow">') +
+    (schema ? '<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org', ...schema}).replaceAll('<','\\u003c') + '</script>' : '');
+  const document = template.replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${escape(description)}">${tags}`);
+  const rendered = await renderPage(document,url);
+  if (!/<h1[ >]/.test(rendered)) throw new Error('Page failed to render ' + url);
+  const directory = resolve(root,path === '404' ? '' : path);
+  await mkdir(directory,{recursive:true});
+  await writeFile(resolve(directory,path === '404' ? '404.html' : 'index.html'),rendered);
+}
+const sitemap = origin ? paths.filter(indexable).map(path=>`<url><loc>${escape(origin+'/'+path)}</loc></url>`).join('') : '';
+await writeFile(resolve(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemap}</urlset>\n`);
+await writeFile(resolve(root,'robots.txt'),origin ? `User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: ${origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');

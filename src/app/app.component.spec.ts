@@ -20,10 +20,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('jeevan-jyoti');
   });
 
-  it('should render title', () => {
+  it('should render the brand link', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('jeevan-jyoti app is running!');
+    expect(compiled.querySelector('.brand')?.textContent).toContain('Jeevan Jyoti');
   });
 });
