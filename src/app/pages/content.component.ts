@@ -15,8 +15,9 @@ export interface Content {
     <div><p class="label">Jeevan Jyoti Shining Powder</p><h1>{{page.heading}}</h1>
     <p class="intro">{{page.description}}</p><p *ngFor="let detail of page.details">{{detail}}</p>
     <a *ngIf="page.action as action" class="button" [href]="action[1]">{{action[0]}}</a></div>
-    <div *ngIf="page.image" class="product-frame"><img src="/assets/images/pouch1.png" width="1200" height="900" alt="Jeevan Jyoti Shining Powder pouch"></div>
-  </section>`
+    <div *ngIf="page.image" class="product-frame"><img src="/assets/images/pouch-hero.png" width="874" height="1000" alt="Jeevan Jyoti Shining Powder pouch"></div>
+  </section>
+  <figure *ngIf="page.image" class="wrap product-comparison"><img src="/assets/images/before-after.png" width="1536" height="1024" alt="Jeevan Jyoti brass vessel before-and-after illustration" loading="lazy"></figure>`
 })
 export class ContentComponent {
   readonly page = this.route.snapshot.data['content'] as Content;
