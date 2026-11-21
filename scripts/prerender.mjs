@@ -20,12 +20,12 @@ if (origin && !origin.startsWith('https:')) throw new Error('JJ_PUBLIC_ORIGIN mu
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const paths = ['', 'contact', ...Object.keys(contentPages), '404'];
 const indexable = path => !['thanks','404'].includes(path);
-const homeDescription = 'Jeevan Jyoti metal shining powder from Shree Dev Industries, Beawar. Order, bulk and dealership enquiries across India and Nepal.';
+const homeDescription = 'Jeevan Jyoti metal shining powder from Shree Dev Industries, Beawar. Metal care for brass, copper and everyday metal articles. Contact the manufacturer for product and order enquiries.';
 const organization = { '@type':'Organization', name:'Shree Dev Industries', url:origin+'/', telephone:'+919928937111', email:'shreedevbwr@gmail.com', address:{'@type':'PostalAddress',streetAddress:'First Floor, Khasra No. 693/306, Behind Dungari Mata Mandir, Village Mediya, Makreda Road', addressLocality:'Beawar',addressRegion:'Rajasthan',postalCode:'305901',addressCountry:'IN'} };
 for (const path of paths) {
   const url = '/' + path;
   const absolute = origin + url;
-  const description = contentPages[path]?.description ?? (path === 'contact' ? 'Request an order, bulk quote or dealership from Shree Dev Industries.' : homeDescription);
+  const description = contentPages[path]?.description ?? (path === 'contact' ? 'Contact Shree Dev Industries for Jeevan Jyoti Shining Powder orders and product enquiries.' : homeDescription);
   const schema = origin && (path === '' ? organization : path === 'product' ? {
     '@type':'Product', name:'Jeevan Jyoti Shining Powder', description, image:origin+'/assets/images/pouch1.png',
     brand:{'@type':'Brand',name:'Jeevan Jyoti'}, manufacturer:organization

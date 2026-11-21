@@ -11,7 +11,7 @@ export class ContactComponent {
   constructor(route: ActivatedRoute) {
     const query = route.snapshot.queryParamMap;
     const kind = query.get('type') ?? '';
-    this.kind = ['order', 'bulk', 'dealer', 'question'].includes(kind) ? kind : 'question';
+    this.kind = ['order', 'question'].includes(kind) ? kind : 'question';
     this.country = query.get('country') === 'Nepal' ? 'Nepal' : 'India';
     this.source = ['utm_source', 'utm_medium', 'utm_campaign'].map(name => query.get(name)).filter(Boolean).join(' / ').slice(0, 120);
     this.whatsapp = 'https://wa.me/919928937111?text=' + encodeURIComponent(
