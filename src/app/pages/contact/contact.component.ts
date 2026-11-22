@@ -12,10 +12,10 @@ export class ContactComponent {
     const query = route.snapshot.queryParamMap;
     const kind = query.get('type') ?? '';
     this.kind = ['order', 'question'].includes(kind) ? kind : 'question';
-    this.country = query.get('country') === 'Nepal' ? 'Nepal' : 'India';
+    this.country = query.get('country')?.trim().slice(0,80) || '';
     this.source = ['utm_source', 'utm_medium', 'utm_campaign'].map(name => query.get(name)).filter(Boolean).join(' / ').slice(0, 120);
     this.whatsapp = 'https://wa.me/919928937111?text=' + encodeURIComponent(
-      'Hello Shree Dev Industries, I would like to enquire about Jeevan Jyoti Shining Powder. My delivery country is ' + this.country + '.'
+      'Hello Shree Dev Industries, I would like to enquire about Jeevan Jyoti Shining Powder. Can you confirm availability for my location?'
     );
   }
 }

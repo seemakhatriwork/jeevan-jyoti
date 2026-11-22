@@ -1,17 +1,17 @@
 <section class="wrap section inside">
   <p class="label">Shree Dev Industries</p><h1>Enquire about Jeevan Jyoti</h1>
-  <p>Share your quantity and destination. The sales team will confirm availability, price and delivery. </p>
+  <p>Tell us what you need and where you are. For international enquiries, include your country and dialling code so we can confirm availability and delivery options. </p>
   <div class="contact-grid">
     <form action="/api/enquiries" method="post" class="panel">
       <label hidden>Website <input name="website" tabindex="-1" autocomplete="off"></label>
       <input type="hidden" name="source" [value]="source">
       <div class="field-grid">
         <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
-        <label>Mobile or WhatsApp<input name="phone" required maxlength="30" autocomplete="tel" type="tel"></label>
+        <label>Mobile or WhatsApp (include country code)<input name="phone" required maxlength="30" autocomplete="tel" type="tel"></label>
         <label>Email (optional)<input name="email" maxlength="150" autocomplete="email" type="email"></label>
         <label>Business (optional)<input name="business" maxlength="120" autocomplete="organization"></label>
         <label>City and postal code<input name="city" required maxlength="100" autocomplete="address-level2"></label>
-        <label>Country<select name="country" [value]="country"><option>India</option><option>Nepal</option></select></label>
+        <label>Country<input name="country" maxlength="80" autocomplete="country-name" [value]="country" required></label>
       </div>
       <label>Enquiry type<select name="kind" [value]="kind"><option value="order">Order request</option><option value="question">Product question</option></select></label>
       <label>Quantity and unit (optional)<input name="quantity" maxlength="100"></label>

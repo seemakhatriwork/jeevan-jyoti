@@ -7,9 +7,9 @@ import { pages } from './site-pages';
 
 const routes: Routes = [
   {path:'',component:HomeComponent,title:'Jeevan Jyoti Shining Powder | Shree Dev Industries'},
-  {path:'contact',component:ContactComponent,title:'Order and Bulk Enquiries | Jeevan Jyoti'},
+  {path:'contact',component:ContactComponent,title:'Order and Product Enquiries | Jeevan Jyoti'},
   ...Object.entries(pages).map(([path,content]) => ({
-    path, component:ContentComponent, title:content.heading + ' | Jeevan Jyoti', data:{content}
+    path, component:ContentComponent, title:(content.seoTitle || content.heading) + ' | Jeevan Jyoti', data:{content}
   })),
   {path:'**',component:ContentComponent,title:'Page not found | Jeevan Jyoti',data:{content:{heading:'Page not found',description:'Use the site navigation to find product and contact information.',action:['Return home','/']}}}
 ];

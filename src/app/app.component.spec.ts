@@ -24,6 +24,6 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.brand')?.textContent).toContain('Jeevan Jyoti');
+    expect(compiled.querySelector('.brand')?.getAttribute('aria-label')).toBe('Jeevan Jyoti home');
   });
 });
