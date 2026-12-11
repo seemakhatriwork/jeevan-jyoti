@@ -4,7 +4,7 @@ Customer-facing Angular website for Shree Dev Industries. This checkout is the o
 
 ## Build
 
-Use Node 22.13 or later and run `npm ci`, then `npm run build`. Angular produces browser assets and prerenders the customer pages into `dist/jeevan-jyoti`. Set `JJ_PUBLIC_ORIGIN=https://YOUR_APPROVED_DOMAIN` only for a public build. Without it, the build uses noindex and blocks crawling.
+Use Node 22.13 or later and run `npm ci`, then `npm run build`. Angular produces browser assets and prerenders the customer pages into `dist/jeevan-jyoti`. Vercel Production uses `https://www.jeevanjyotishining.com` by default. Set `JJ_PUBLIC_ORIGIN` explicitly when generating a public build elsewhere. Local and preview builds without a public origin use noindex and block crawling.
 
 For a complete local preview, build this project and start the sibling `jeevan-jyoti-admin-os` according to its README. Its Node server serves the website and receives enquiries at `POST /api/enquiries`. For live Angular development at `http://localhost:4200`, run `npm start` in this folder and keep Admin OS running at its default `http://127.0.0.1:8787`. The development proxy forwards enquiry submissions to Admin OS. SEO reporting and audits live in the sibling `jeevan-jyoti-seo` repository.
 
@@ -42,7 +42,7 @@ The website’s GitHub default branch is `storefront-rebuild`. Select it as the 
 1. In Vercel, choose **Add New → Project** and import the **jeevan-jyoti** GitHub repository. Leave **Root Directory** at the root of that repository. Use Node 22.x and the production branch containing the changes. The checked-in `vercel.json` builds with `npm run build` and serves `dist/jeevan-jyoti`.
 2. Deploy a preview and open the generated URL. Try the links for Product, Pack sizes, Hindi, and the direct `/hi/contact` page. While Admin OS is local or unconnected, test the site preview visually and use the existing local stack to test form submission.
 3. In the production project, add **jeevanjyotishining.com** under **Settings → Domains**. Optionally add **www.jeevanjyotishining.com** as a redirect to the apex domain. In GoDaddy, use the DNS records Vercel shows for this project. Apply the exact value for the root `@` record and for the `www` CNAME if requested. Leave existing mail records in place.
-4. Add `JJ_PUBLIC_ORIGIN=https://jeevanjyotishining.com` to the **Production** environment and redeploy after the enquiry backend is ready. Leave the variable unset for preview deployments. The public build generates the canonical URLs, English/Hindi alternate links, sitemap, and crawler rules for the domain.
+4. Vercel Production defaults to `https://www.jeevanjyotishining.com`. If you already set `JJ_PUBLIC_ORIGIN`, use that same HTTPS address for Production. Leave the variable unset for preview deployments. The public build generates the canonical URLs, English/Hindi alternate links, sitemap, and crawler rules for the domain.
 
 ### Connect the enquiry backend
 
@@ -54,4 +54,4 @@ Vercel’s static website deployment and the persistent Admin OS are separate. [
 
 ### Turn on search reporting after launch
 
-Add `jeevanjyotishining.com` as a Domain property in Google Search Console and enter Google's verification TXT record in GoDaddy. Run the public release audit from the SEO repository, then submit `https://jeevanjyotishining.com/sitemap.xml`. Inspect the homepage and Hindi homepage to verify Google can access them. Search Console starts reporting visibility as data arrives. The SEO reports in Admin OS can then compare India queries and landing pages, and the AI citation benchmark can be rerun on the public domain.
+Verify the URL-prefix property `https://www.jeevanjyotishining.com/` via the included Google HTML verification file at the website root. For a separate Domain property, verify `jeevanjyotishining.com` with the TXT record provided by Search Console in GoDaddy. Run the public release audit from the SEO repository, then submit `https://www.jeevanjyotishining.com/sitemap.xml`. Inspect the homepage and Hindi homepage to verify Google can access them. Search Console starts reporting visibility as data arrives. The SEO reports in Admin OS can then compare India queries and landing pages, and the AI citation benchmark can be rerun on the public domain.

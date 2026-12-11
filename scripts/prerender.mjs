@@ -15,7 +15,9 @@ try {
   if (!template.includes('<app-root></app-root>')) throw new Error('Run npm run build to generate a fresh browser shell.');
   await writeFile(shell, template);
 }
-const origin = process.env.JJ_PUBLIC_ORIGIN ? new URL(process.env.JJ_PUBLIC_ORIGIN).origin : '';
+const productionOrigin = process.env.VERCEL_ENV === 'production' ? 'https://www.jeevanjyotishining.com' : '';
+const configuredOrigin = process.env.JJ_PUBLIC_ORIGIN || productionOrigin;
+const origin = configuredOrigin ? new URL(configuredOrigin).origin : '';
 if (origin && !origin.startsWith('https:')) throw new Error('JJ_PUBLIC_ORIGIN must use HTTPS.');
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const paths = ['', 'product', 'contact', 'hi/contact', ...Object.keys(contentPages), '404'];
