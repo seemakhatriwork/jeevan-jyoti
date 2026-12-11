@@ -2,5 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist/jeevan-jyoti",
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/enquiries",
+      "destination": "https://refusal-companion-reconcile.ngrok-free.dev/api/enquiries"
+    }
+  ]
 }
