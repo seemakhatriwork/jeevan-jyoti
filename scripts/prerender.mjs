@@ -34,13 +34,14 @@ for (const path of paths) {
   const page = contentPages[path];
   const productPage = ['', 'product', 'hi'].includes(path);
   const lang = path.startsWith('hi') ? 'hi' : 'en';
-  const product = {
-    '@type':'Product', '@id':origin+'/#shining-powder', name:'Jeevan Jyoti Shining Powder', description,
-    url:absolute, image:productImages,
-    brand:{'@type':'Brand',name:'Jeevan Jyoti'}, manufacturer:{'@id':organization['@id']}
+  // Buyers request quotes. Google Product snippets require a published offer, review or rating.
+  const productInformation = {
+    '@type':'WebPage', '@id':absolute+'#webpage', name:page?.heading || 'Jeevan Jyoti Shining Powder',
+    url:absolute, description, inLanguage:lang, image:productImages,
+    publisher:{'@id':organization['@id']}
   };
-  const schema = origin && indexable(path) && (
-    productPage ? {'@graph':[product,organization]} : path === 'about' ? organization : null
+  const schema = origin && (
+    productPage ? {'@graph':[productInformation,organization]} : path === 'about' ? organization : null
   );
   const title = page ? (page.seoTitle || page.heading) + ' | Jeevan Jyoti' :
     path === 'hi/contact' ? 'उत्पाद और ऑर्डर संबंधी पूछताछ | जीवन ज्योति' :
