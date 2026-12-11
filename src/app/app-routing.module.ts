@@ -6,8 +6,8 @@ import { ContentComponent } from './pages/content.component';
 import { pages } from './site-pages';
 
 const routes: Routes = [
-  {path:'',component:HomeComponent,title:'Jeevan Jyoti | Brass & Copper Cleaning Powder'},
-  {path:'product',component:HomeComponent,title:'Jeevan Jyoti | Brass & Copper Cleaning Powder'},
+  {path:'',component:HomeComponent,title:'Jeevan Jyoti Metal Shining Powder | Made in Beawar'},
+  {path:'product',component:HomeComponent,title:'Jeevan Jyoti Metal Shining Powder | Made in Beawar'},
   {path:'contact',component:ContactComponent,title:'Order and Product Enquiries | Jeevan Jyoti'},
   {path:'hi/contact',component:ContactComponent,title:'उत्पाद और ऑर्डर संबंधी पूछताछ | जीवन ज्योति',data:{lang:'hi'}},
   ...Object.entries(pages).map(([path,content]) => ({
