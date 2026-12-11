@@ -8,11 +8,13 @@ export const pages: Record<string, Content> = {
     description: 'जीवन ज्योति शाइनिंग पाउडर तांबे और पीतल के बर्तन और पूजा की धातु की वस्तुएँ साफ करने के लिए है। मूल और सफेद पाउडर पैक में और खुला मिलता है।',
   },
   'bulk-orders': {
-    heading: 'Bulk and wholesale metal shining powder supply',
+    heading: 'Jeevan Jyoti metal shining powder for bulk and wholesale orders',
     seoTitle: 'Bulk Metal Shining Powder Supplier in India',
     description: 'Source Jeevan Jyoti metal shining powder from Shree Dev Industries in Beawar. Request a quote for wholesale retail packs or loose powder for delivery in India.',
     sections: [
+      {heading:'Wholesale enquiries for retailers and distributors',text:'Shree Dev Industries manufactures Jeevan Jyoti in Beawar, Rajasthan. Shop owners can enquire about packaged powder for resale. Distributors can request a quote for a mix of pack sizes or loose powder by weight.'},
       {heading:'Choose retail packs or loose powder',text:'Retailers and distributors can enquire about 30 g, 50 g, 100 g, 150 g, 200 g and 1 kg packs. For loose original or white powder, specify the total weight in kilograms. For packaged orders, share the preferred pack size and number of packs.'},
+      {heading:'Can I order 100 g and 150 g packs together?',text:'Include the number of 100 g and 150 g packs you want in the same enquiry. Sales can confirm which variants are available, how the packs are supplied and the minimum order for each size.'},
       {heading:'What to include in a quote request',text:'Share your business name, delivery city and PIN code, preferred colour and packing, quantity, and intended order date. If you are comparing retail pack sizes, list the quantity you want for each size.'},
       {heading:'Confirm minimum order, freight and lead time',text:'Ask for the minimum order for your chosen packing, the price for your quantity, and the estimated dispatch date. Shree Dev Industries confirms availability and freight for your delivery PIN code in India.'}
     ],
@@ -58,7 +60,7 @@ export const pages: Record<string, Content> = {
     description: 'Shree Dev Industries manufactures Jeevan Jyoti Shining Powder in Beawar, Rajasthan. Enquire about brass and copper cleaning powder, retail packs and bulk supply.',
     sections: [
       {heading:'Manufactured in Beawar',text:'Shree Dev Industries, First Floor, Khasra No. 693/306, Behind Dungari Mata Mandir, Village Mediya, Makreda Road, Beawar, Rajasthan 305901, India.'},
-      {heading:'Enquiries for Beawar buyers',text:'Ask the sales team about pack sizes, availability and ordering in Beawar. For shop or distributor orders, share the pack size and quantity you need.'}
+      {heading:'Enquiries for Beawar buyers',text:'Call Shree Dev Industries on +91 99289 37111 to ask about Jeevan Jyoti pack sizes, availability and ordering in Beawar. For shop or distributor orders, share the pack size and quantity you need.'}
     ],
     links: [['See Jeevan Jyoti pack sizes', '/#packing'], ['Request wholesale and bulk pricing', '/bulk-orders']],
     action: ['Contact sales', '/contact']
