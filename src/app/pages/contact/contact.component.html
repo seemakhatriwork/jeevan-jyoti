@@ -1,24 +1,48 @@
-<section class="wrap section inside">
-  <p class="label">Shree Dev Industries</p><h1>Enquire about Jeevan Jyoti</h1>
-  <p>Tell us what you need and where you are. For international enquiries, include your country and dialling code so we can confirm availability and delivery options. </p>
+<section class="wrap section inside" [attr.lang]="hindi ? 'hi' : 'en'">
+  <p class="label">{{ hindi ? 'श्री देव इंडस्ट्रीज़' : 'Shree Dev Industries' }}</p>
+  <h1>{{ hindi ? 'पूछताछ करें' : 'Enquire about Jeevan Jyoti' }}</h1>
+  <p>{{ hindi ? 'बताएँ कि आपको क्या चाहिए और डिलीवरी कहाँ चाहिए। भारत के बाहर से पूछताछ कर रहे हैं, तो देश का नाम और फ़ोन का देश कोड भी लिखें।' : 'Tell us what you need and where you are. For international enquiries, include your country and dialling code so we can confirm availability and delivery options.' }}</p>
   <div class="contact-grid">
     <form action="/api/enquiries" method="post" class="panel">
       <label hidden>Website <input name="website" tabindex="-1" autocomplete="off"></label>
       <input type="hidden" name="source" [value]="source">
+      <input *ngIf="hindi" type="hidden" name="lang" value="hi">
       <div class="field-grid">
-        <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
-        <label>Mobile or WhatsApp (include country code)<input name="phone" required maxlength="30" autocomplete="tel" type="tel"></label>
-        <label>Email (optional)<input name="email" maxlength="150" autocomplete="email" type="email"></label>
-        <label>Business (optional)<input name="business" maxlength="120" autocomplete="organization"></label>
-        <label>City and postal code<input name="city" required maxlength="100" autocomplete="address-level2"></label>
-        <label>Country<input name="country" maxlength="80" autocomplete="country-name" [value]="country" required></label>
+        <label>{{ hindi ? 'नाम' : 'Name' }}<input name="name" required maxlength="100" autocomplete="name"></label>
+        <label>{{ hindi ? 'मोबाइल या WhatsApp (देश कोड सहित)' : 'Mobile or WhatsApp (include country code)' }}<input name="phone" required maxlength="30" autocomplete="tel" type="tel"></label>
+        <label>{{ hindi ? 'ईमेल (वैकल्पिक)' : 'Email (optional)' }}<input name="email" maxlength="150" autocomplete="email" type="email"></label>
+        <label>{{ hindi ? 'व्यवसाय (वैकल्पिक)' : 'Business (optional)' }}<input name="business" maxlength="120" autocomplete="organization"></label>
+        <label>{{ hindi ? 'शहर और पिन कोड' : 'City and postal code' }}<input name="city" required maxlength="100" autocomplete="address-level2"></label>
+        <label>{{ hindi ? 'देश (अंग्रेज़ी में)' : 'Country' }}<input name="country" maxlength="80" autocomplete="country-name" [value]="country" required></label>
       </div>
-      <label>Enquiry type<select name="kind" [value]="kind"><option value="order">Order request</option><option value="question">Product question</option></select></label>
-      <label>Quantity and unit (optional)<input name="quantity" maxlength="100"></label>
-      <label>Anything else (optional)<textarea name="message" rows="4" maxlength="1000"></textarea></label>
-      <label class="check"><input name="consent" type="checkbox" value="yes" required><span>I agree to be contacted about this request. <a href="/privacy">Enquiry privacy</a></span></label>
-      <button class="button" type="submit">Send enquiry</button>
+      <label>{{ hindi ? 'पूछताछ किस बारे में है?' : 'Enquiry type' }}
+        <select name="kind" #enquiryType (change)="kind = enquiryType.value">
+          <option value="order" [attr.selected]="kind === 'order' ? '' : null">{{ hindi ? 'ऑर्डर' : 'Order request' }}</option>
+          <option value="bulk" [attr.selected]="kind === 'bulk' ? '' : null">{{ hindi ? 'थोक का भाव' : 'Bulk quote' }}</option>
+          <option value="question" [attr.selected]="kind === 'question' ? '' : null">{{ hindi ? 'पाउडर के बारे में सवाल' : 'Product question' }}</option>
+          <option value="other" [attr.selected]="kind === 'other' ? '' : null">{{ hindi ? 'किसी और चीज़ की पूछताछ' : 'Other enquiry' }}</option>
+        </select>
+      </label>
+      <fieldset class="enquiry-products" [hidden]="kind === 'other'" [disabled]="kind === 'other'">
+        <div class="field-grid">
+          <label>{{ hindi ? 'पाउडर का रंग' : 'Powder colour' }}<select name="powder">
+            <option value="" [attr.selected]="powder === '' ? '' : null">{{ hindi ? 'रंग चुनें' : 'Select a colour' }}</option>
+            <option *ngFor="let option of powderOptions" [value]="option.value" [attr.selected]="powder === option.value ? '' : null">{{ hindi ? option.hindiLabel : option.label }}</option>
+          </select></label>
+          <label>{{ hindi ? 'पैक या खुला पाउडर' : 'Pack size or loose' }}<select name="pack">
+            <option value="" [attr.selected]="pack === '' ? '' : null">{{ hindi ? 'पैक चुनें' : 'Select a packing' }}</option>
+            <option *ngFor="let option of packOptions" [value]="option.value" [attr.selected]="pack === option.value ? '' : null">{{ hindi ? option.hindiLabel : option.label }}</option>
+          </select></label>
+        </div>
+        <label>{{ hindi ? 'मात्रा और इकाई (वैकल्पिक)' : 'Quantity and unit (optional)' }}<input name="quantity" maxlength="100"></label>
+      </fieldset>
+      <label>
+        {{ kind === 'other' ? (hindi ? 'आपको किस चीज़ की जानकारी चाहिए?' : 'What can we help you with?') : (hindi ? 'कुछ और बताना चाहेंगे? (वैकल्पिक)' : 'Anything else you’d like to ask about? (optional)') }}
+        <textarea name="message" rows="4" maxlength="1000" [required]="kind === 'other'" [placeholder]="kind === 'other' ? (hindi ? 'उदाहरण: पूजा की सामग्री या अगरबत्ती की उपलब्धता' : 'For example, availability of puja items or agarbatti') : ''"></textarea>
+      </label>
+      <label class="check"><input name="consent" type="checkbox" value="yes" required><span>{{ hindi ? 'इस पूछताछ के बारे में मुझसे संपर्क किया जा सकता है।' : 'I agree to be contacted about this request.' }} <a href="/privacy">{{ hindi ? 'गोपनीयता नीति (English)' : 'Enquiry privacy' }}</a></span></label>
+      <button class="button" type="submit">{{ hindi ? 'पूछताछ भेजें' : 'Send enquiry' }}</button>
     </form>
-    <aside class="panel"><h2>Contact sales</h2><p>Have a product or order question?</p><a class="button" [href]="whatsapp">WhatsApp sales</a><p><a href="tel:+919928937111">+91 99289 37111</a><br><a href="mailto:shreedevbwr@gmail.com">shreedevbwr@gmail.com</a></p></aside>
+    <aside class="panel"><h2>{{ hindi ? 'बिक्री टीम से संपर्क करें' : 'Contact sales' }}</h2><p>{{ hindi ? 'उत्पाद या ऑर्डर के बारे में कोई सवाल है?' : 'Have a product or order question?' }}</p><a class="button" [href]="whatsapp">{{ hindi ? 'WhatsApp पर बात करें' : 'WhatsApp sales' }}</a><p><a href="tel:+919928937111">+91 99289 37111</a><br><a href="mailto:shreedevbwr@gmail.com">shreedevbwr@gmail.com</a></p></aside>
   </div>
 </section>

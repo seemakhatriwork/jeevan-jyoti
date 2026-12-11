@@ -1,12 +1,17 @@
-<a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap header-row">
-  <a class="brand" href="/" aria-label="Jeevan Jyoti home"><img src="/assets/images/SDI.png" alt="" width="80" height="80"></a>
-  <nav aria-label="Main navigation"><a href="/#product">The powder</a><a href="/#use">How to use</a></nav>
-  <a class="button header-cta" href="/contact">Enquire</a>
+<a class="skip" href="#content">{{ hindi ? 'मुख्य सामग्री पर जाएँ' : 'Skip to content' }}</a>
+<header class="site-header" [attr.lang]="hindi ? 'hi' : 'en'"><div class="wrap header-row">
+  <a class="brand" [routerLink]="hindi ? '/hi' : '/'" aria-label="Jeevan Jyoti home"><img src="/assets/images/SDI.png" alt="Shree Dev Industries" width="1256" height="441"></a>
+  <nav [attr.aria-label]="hindi ? 'मुख्य नेविगेशन' : 'Main navigation'">
+    <a [routerLink]="hindi ? '/hi' : '/'" fragment="product">{{ hindi ? 'उत्पाद' : 'Product' }}</a>
+    <a [routerLink]="hindi ? '/hi' : '/'" fragment="packing">{{ hindi ? 'पैक के आकार' : 'Pack sizes' }}</a>
+    <a [routerLink]="hindi ? '/hi' : '/'" fragment="use">{{ hindi ? 'इस्तेमाल का तरीका' : 'How to use' }}</a>
+    <a [href]="hindi ? (routerContact ? '/contact' : '/') : (routerContact ? '/hi/contact' : '/hi')" [attr.lang]="hindi ? 'en' : 'hi'">{{ hindi ? 'English' : 'हिन्दी' }}</a>
+  </nav>
+  <a class="button header-cta" [routerLink]="hindi ? '/hi/contact' : '/contact'">{{ hindi ? 'पूछताछ करें' : 'Enquire' }}</a>
 </div></header>
-<main id="content"><router-outlet></router-outlet></main>
-<footer class="site-footer"><div class="wrap footer-grid">
-  <div><img class="footer-logo" src="/assets/images/logo.png" width="2345" height="875" alt="SDI Shree Dev Industries" loading="lazy"><p>First Floor, Khasra No. 693/306, Behind Dungari Mata Mandir, Village Mediya, Makreda Road, Beawar 305901, Rajasthan</p><p>GSTIN 08BBMPK6633H1ZD</p></div>
-  <div><strong>Sales</strong><p><a href="tel:+919928937111">+91 99289 37111</a><br><a href="mailto:shreedevbwr@gmail.com">shreedevbwr@gmail.com</a><br><a href="https://wa.me/919928937111">Chat on WhatsApp</a></p></div>
-  <div><strong>Company</strong><p><a href="/about">About the manufacturer</a><br><a href="/privacy">Enquiry privacy</a></p></div>
+<main id="content" tabindex="-1"><router-outlet></router-outlet></main>
+<footer class="site-footer" [attr.lang]="hindi ? 'hi' : 'en'"><div class="wrap footer-grid">
+  <div><img class="footer-logo" src="/assets/images/logo.png" width="2345" height="875" alt="SDI Shree Dev Industries" loading="lazy"><p>{{ hindi ? 'पहली मंज़िल, खसरा नं. 693/306, डूंगरी माता मंदिर के पीछे, ग्राम मेडिया, मकरेड़ा रोड, ब्यावर 305901, राजस्थान' : 'First Floor, Khasra No. 693/306, Behind Dungari Mata Mandir, Village Mediya, Makreda Road, Beawar 305901, Rajasthan' }}</p><p>GSTIN 08BBMPK6633H1ZD</p></div>
+  <div><strong>{{ hindi ? 'बिक्री और पूछताछ' : 'Sales' }}</strong><p><a href="tel:+919928937111">+91 99289 37111</a><br><a href="mailto:shreedevbwr@gmail.com">shreedevbwr@gmail.com</a><br><a href="https://wa.me/919928937111">{{ hindi ? 'WhatsApp पर बात करें' : 'Chat on WhatsApp' }}</a></p></div>
+  <div><strong>{{ hindi ? 'कंपनी' : 'Company' }}</strong><p><a href="/about">{{ hindi ? 'निर्माता के बारे में (English)' : 'About the manufacturer' }}</a><br><a href="/privacy">{{ hindi ? 'गोपनीयता नीति (English)' : 'Enquiry privacy' }}</a></p></div>
 </div></footer>

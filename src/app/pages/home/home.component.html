@@ -1,71 +1,135 @@
-<section class="hero" aria-labelledby="hero-title">
-  <video #heroVideo class="hero-video" muted loop playsinline preload="metadata"
-    poster="/assets/images/demo-poster.jpg" aria-label="Brass and copper metalware"
-    (play)="playing = true" (pause)="playing = false">
-    <source src="/assets/media/jeevan-jyoti-demo.mp4" type="video/mp4">
-  </video>
-  <div class="wrap hero-copy">
-    <p class="label"><span class="dot"></span> Jeevan Jyoti Shining Powder</p>
-    <h1 id="hero-title">A little care.<br><em>A familiar shine.</em></h1>
-    <p class="hero-description">For the brass diyas, copper lotas and everyday metal pieces that make a home.</p>
-    <div class="actions"><a class="button" href="/contact?type=order">Enquire about the powder</a><a class="text-link" href="#use">See how to use it</a></div>
-  </div>
-  <button class="film-toggle" type="button" (click)="toggleFilm()">{{ playing ? 'Pause film' : 'Play film' }}</button>
-</section>
-
-<div class="metal-band" aria-label="Metals">
-  <div class="wrap"><span>Brass <small lang="hi">पीतल</small></span><span>Copper <small lang="hi">तांबा</small></span><span>Silver</span><span>Steel</span><span>Aluminium</span><span>Iron</span><span>Bronze</span></div>
-</div>
-
-<section id="product" class="wrap section product-feature">
-  <div class="product-portrait reveal"><img src="/assets/images/pouch-hero.png" alt="The original red and gold Jeevan Jyoti Shining Powder pouch" width="446" height="510" loading="lazy"></div>
-  <div class="editorial-copy reveal">
-    <p class="label">Made in Beawar, Rajasthan</p>
-    <h2>Jeevan Jyoti<br>Shining Powder</h2>
-    <p>One metal-cleaning powder for familiar pieces, from the brass diya in your pooja room to the copper lota on your shelf.</p>
-    <p>Check the pack directions and the article’s finish before cleaning.</p>
-    <a class="text-link" href="/product">View product details</a>
+<ng-container *ngIf="!hindi; else hindiHome">
+<section id="product" class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-layout">
+    <div>
+      <p class="label">Shree Dev Industries · Beawar, Rajasthan</p>
+      <h1 id="hero-title">Jeevan Jyoti<br>Shining Powder</h1>
+      <p class="hero-description">A cleaning and polishing powder for brass and copper utensils, puja articles and other suitable metal surfaces. Made by Shree Dev Industries in Beawar, Rajasthan.</p>
+      <div class="actions"><a class="button" routerLink="/" fragment="packing">Explore pack sizes</a><a class="text-link" href="/contact?type=order">Request a quote</a></div>
+    </div>
+    <div class="hero-products">
+      <figure class="hero-product">
+        <div class="hero-photo hero-pack">
+          <img src="/assets/images/pouch-hero.png" alt="Original red and gold Jeevan Jyoti 200 g pouch" width="446" height="510" fetchpriority="high">
+        </div>
+        <figcaption>Original 200 g pack</figcaption>
+      </figure>
+      <figure class="hero-product">
+        <div class="hero-photo hero-loose">
+          <img src="/assets/images/loose-powder.jpg" alt="Close-up of the original pink Jeevan Jyoti powder" width="1280" height="936">
+        </div>
+        <figcaption>Original loose powder</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
-<section id="use" class="process section">
+<section id="packing" class="wrap section" aria-labelledby="packing-title">
+  <h2 id="packing-title">Available packings</h2>
+  <p class="intro">Choose a pack size or loose powder. Both the original and white powder are available packed and loose. Ask sales to confirm white pack sizes for your order.</p>
+
+  <ul class="pack-sizes" aria-label="Pack sizes and loose powder">
+    <li *ngFor="let option of packOptions"><a [href]="'/contact?type=order&pack=' + option.value">{{ option.label }}</a></li>
+  </ul>
+
+  <div class="pack-gallery">
+    <article class="pack-card">
+      <div class="pack-photo pouch-photo"><img src="/assets/images/pouch-hero.png" alt="Original Jeevan Jyoti 200 g pouch" width="446" height="510" loading="lazy"></div>
+      <div class="pack-copy"><h3>Original 200 g pack</h3><a class="text-link" href="/contact?type=order&amp;powder=original&amp;pack=200g">Enquire about the 200 g pack</a></div>
+    </article>
+    <article class="pack-card">
+      <div class="pack-photo premium-photo"><img src="/assets/images/premium-1kg.jpg" alt="Jeevan Jyoti 1 kg premium pack with a gold top" width="1100" height="825" loading="lazy"></div>
+      <div class="pack-copy"><h3>1 kg premium pack</h3><a class="text-link" href="/contact?type=order&amp;pack=1kg">Enquire about the 1 kg pack</a></div>
+    </article>
+    <article class="pack-card">
+      <div class="pack-photo loose-photo"><img src="/assets/images/loose-powder.jpg" alt="Loose original Jeevan Jyoti powder, pink in colour" width="1280" height="936" loading="lazy"></div>
+      <div class="pack-copy"><h3>Loose powder</h3><a class="text-link" href="/contact?type=order&amp;pack=loose">Enquire about loose powder</a></div>
+    </article>
+  </div>
+
+  <section class="product-facts" aria-labelledby="product-facts-title">
+    <h3 id="product-facts-title">Product and ordering details</h3>
+    <dl>
+      <div><dt>Original powder</dt><dd>Pink in colour. Choose a listed pack size or request loose powder by weight.</dd></div>
+      <div><dt>White powder</dt><dd>Available packed and loose. Ask sales which white pack sizes are available for your order.</dd></div>
+      <div><dt>Manufacturer</dt><dd><a href="/about">Shree Dev Industries</a>, Beawar, Rajasthan, India.</dd></div>
+      <div><dt>Prices and delivery</dt><dd>Request a quote with your quantity and delivery PIN code. Sales confirms the price, stock and delivery options for your order.</dd></div>
+    </dl>
+    <div class="actions">
+      <a class="button" href="/contact?type=order&amp;powder=white&amp;pack=loose">Enquire about loose white powder</a>
+      <a class="text-link" href="/contact?type=order&amp;powder=white">Ask about white packs</a>
+    </div>
+  </section>
+</section>
+
+<section id="use" class="process section" aria-labelledby="use-title">
   <div class="wrap">
-    <p class="label">How to use</p><h2>A simple cleaning routine.</h2>
-    <ol class="steps reveal">
-      <li><span>01</span><div><h3>Apply as directed</h3><p>Check the directions on the pack for your metal article.</p></div></li>
-      <li><span>02</span><div><h3>Rub gently</h3><p>Use a light hand as you work over the surface.</p></div></li>
-      <li><span>03</span><div><h3>Rinse with water</h3><p>Wash the article thoroughly with clean water.</p></div></li>
+    <h2 id="use-title">Suitable metals and how to use</h2>
+    <p>Use Jeevan Jyoti to clean and polish brass, copper, silver, steel, aluminium, iron and bronze articles. It helps remove dullness, stains and oxidation. Check the article’s finish and follow the pack directions before cleaning.</p>
+    <ol class="steps">
+      <li><div><h3>Apply as directed</h3><p>Follow the instructions on the pack for your metal article.</p></div></li>
+      <li><div><h3>Rub gently</h3><p>Use light pressure on the surface being cleaned.</p></div></li>
+      <li><div><h3>Rinse thoroughly</h3><p>Rinse with clean water as directed to remove powder residue.</p></div></li>
     </ol>
+    <div class="actions care-links"><a class="text-link" href="/care/metal-finishes">Care for coated or lined articles</a><a class="text-link" href="/care/brass-diya">Brass diya care</a><a class="text-link" href="/care/copper-lota">Copper lota care</a></div>
   </div>
 </section>
 
-<section class="wrap section">
-  <p class="label">Care for brass and copper</p>
-  <h2>From the diya to the lota.</h2>
-  <div class="care-grid">
-    <article>
-      <a href="/watch/brass-pooja-metalware"><img src="/assets/images/brass-pooja-metalware.jpg" width="960" height="540" alt="Brass-toned puja vessels on an engraved tray" loading="lazy"></a>
-      <h3>Brass puja metalware</h3>
-      <div class="actions"><a class="text-link" href="/watch/brass-pooja-metalware">Watch the brass film</a><a class="text-link" href="/care/brass-diya">Brass diya care</a></div>
-    </article>
-    <article>
-      <a href="/watch/hammered-copperware"><img src="/assets/images/hammered-copperware.jpg" width="960" height="540" alt="Hammered copper vessels beside a metalworker" loading="lazy"></a>
-      <h3>Hammered copperware</h3>
-      <div class="actions"><a class="text-link" href="/watch/hammered-copperware">Watch the copper film</a><a class="text-link" href="/care/copper-lota">Copper lota care</a></div>
-    </article>
+<section class="wrap section spread" aria-labelledby="order-title">
+  <div><h2 id="order-title">Orders and availability</h2><p>Share your powder colour, pack size, quantity and delivery location. Shree Dev Industries will confirm availability, pricing and delivery options.</p>
+    <div class="actions"><a class="button" href="/contact?type=order">Send an order enquiry</a><a class="text-link" href="/bulk-orders">Wholesale and bulk orders</a><a class="text-link" href="https://wa.me/919928937111">Chat on WhatsApp</a></div>
   </div>
-</section>
-
-<section class="questions section"><div class="wrap spread reveal">
-  <div><p class="label">Product questions</p><h2>Good to know.</h2></div>
   <div>
-    <details><summary>Which metals can I enquire about?</summary><p>Brass, copper, silver, steel, aluminium, iron and bronze. Follow the pack directions and check the finish first.</p></details>
-    <details><summary>What about coated or antique pieces?</summary><p>Ask us about the specific article and its finish before using the powder.</p></details>
-    <details><summary>How do I order?</summary><p>Send your quantity and delivery location. Shree Dev Industries will confirm availability, pricing and delivery options.</p></details>
+    <details><summary>Can I enquire about bulk orders?</summary><p>Yes. Share the total quantity and preferred packing, including loose powder if required.</p></details>
+    <details><summary>Can I use it on coated or antique pieces?</summary><p>Check with the article maker or contact us about the specific article and finish before use.</p></details>
   </div>
-</div></section>
+</section>
+</ng-container>
 
-<section id="enquire" class="enquire-band section"><div class="wrap spread reveal">
-  <div><p class="label">From Shree Dev Industries</p><h2>Enquire about<br>Jeevan Jyoti.</h2></div>
-  <div class="editorial-copy"><p>For an order or product question, tell us what you need and where it’s going.</p><div class="actions"><a class="button" href="/contact">Send an enquiry</a><a class="text-link" href="https://wa.me/919928937111">Chat on WhatsApp</a></div><p><a href="tel:+919928937111">+91 99289 37111</a></p></div>
-</div></section>
+<ng-template #hindiHome>
+  <section id="product" class="hero hindi-home" lang="hi" aria-labelledby="hero-title">
+    <div class="wrap hero-layout">
+      <div>
+        <p class="label">श्री देव इंडस्ट्रीज़ · ब्यावर, राजस्थान</p>
+        <h1 id="hero-title">जीवन ज्योति<br>शाइनिंग पाउडर</h1>
+        <p class="hero-description">तांबे और पीतल के बर्तन, दीये और पूजा की धातु की वस्तुएँ साफ करने का पाउडर। गुलाबी और सफ़ेद, दोनों विकल्प पैक में और खुले मिलते हैं।</p>
+        <div class="actions"><a class="button" routerLink="/hi" fragment="packing">पैक देखें</a><a class="text-link" href="/hi/contact?type=order&amp;country=India">दाम पूछें</a></div>
+      </div>
+      <div class="hero-products">
+        <figure class="hero-product">
+          <div class="hero-photo hero-pack"><img src="/assets/images/pouch-hero.png" width="446" height="510" fetchpriority="high" alt="जीवन ज्योति का लाल और सुनहरा 200 ग्राम पैक"></div>
+          <figcaption>200 ग्राम का पैक</figcaption>
+        </figure>
+        <figure class="hero-product">
+          <div class="hero-photo hero-loose"><img src="/assets/images/loose-powder.jpg" width="1280" height="936" alt="खुला गुलाबी जीवन ज्योति पाउडर"></div>
+          <figcaption>खुला गुलाबी पाउडर</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="packing" class="wrap section" lang="hi" aria-labelledby="packing-title">
+    <h2 id="packing-title">पैक के आकार और खुला पाउडर</h2>
+    <p class="intro">अपनी ज़रूरत के हिसाब से पैक चुनें। सफ़ेद पाउडर किस आकार में मिल सकता है, यह ऑर्डर से पहले हमसे पूछें।</p>
+    <ul class="pack-sizes" aria-label="पैक के आकार">
+      <li *ngFor="let option of packOptions"><a [href]="'/hi/contact?type=order&country=India&pack=' + option.value">{{ option.hindiLabel }}</a></li>
+    </ul>
+    <div class="product-facts hindi-packing">
+      <img src="/assets/images/premium-1kg.jpg" width="1100" height="825" alt="जीवन ज्योति का 1 किलो प्रीमियम पैक" loading="lazy">
+      <div>
+        <h3>1 किलो का प्रीमियम पैक और खुली बिक्री</h3>
+        <p>घर, दुकान या थोक खरीद के लिए रंग, पैक का आकार या खुले पाउडर का वज़न भेजें। दाम, उपलब्धता और डिलीवरी की पुष्टि हम आपके पिन कोड के आधार पर करेंगे।</p>
+        <div class="actions"><a class="button" href="/hi/contact?type=bulk&amp;country=India">थोक का भाव पूछें</a><a class="text-link" href="/hi/contact?type=order&amp;country=India&amp;powder=white&amp;pack=loose">खुले सफ़ेद पाउडर के बारे में पूछें</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="use" class="process section" lang="hi" aria-labelledby="use-title">
+    <div class="wrap">
+      <h2 id="use-title">इस्तेमाल का तरीका</h2>
+      <p>बर्तन की धातु और सतह की जाँच करें। पैक पर दिए निर्देश के अनुसार पाउडर लगाएँ, हल्के हाथ से साफ करें और साफ पानी से अच्छी तरह धो लें।</p>
+      <p>दीये को पहले ठंडा होने दें, फिर बत्ती और बचा हुआ तेल निकालें। कलई, रंग, लैकर या प्लेटिंग वाली सतह पर बर्तन बनाने वाले की सलाह लें। खाने या पीने के बर्तन की अंदर की सतह के लिए उसके देखभाल निर्देश मानें।</p>
+      <a class="text-link" href="/hi/contact?type=question&amp;country=India">किसी बर्तन के बारे में सवाल पूछें</a>
+    </div>
+  </section>
+</ng-template>

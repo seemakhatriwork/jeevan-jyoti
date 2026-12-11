@@ -1,24 +1,46 @@
 import type { Content } from './pages/content.component';
 
 export const pages: Record<string, Content> = {
-  product: {
-    heading: 'Brass and copper cleaning powder',
-    seoTitle: 'Brass & Copper Cleaning Powder',
-    description: 'Jeevan Jyoti Shining Powder is a metal cleaning and polishing powder from Shree Dev Industries for brass, copper and other everyday metal articles.',
-    details: ['Ask about use on brass, copper, silver, steel, aluminium, iron or bronze articles. Check the finish and follow the instructions on the pack.', 'To enquire from outside India, share the quantity, city and country. Sales will confirm whether supply is available for your destination.'],
-    links: [['How to clean a brass diya', '/care/brass-diya'], ['How to clean a copper lota', '/care/copper-lota']],
-    action: ['Ask about Jeevan Jyoti', '/contact?type=order'],
-    image: true
+  'hi': {
+    lang: 'hi',
+    heading: 'तांबे और पीतल के बर्तन साफ करने का पाउडर',
+    seoTitle: 'जीवन ज्योति शाइनिंग पाउडर – तांबा और पीतल',
+    description: 'जीवन ज्योति शाइनिंग पाउडर तांबे और पीतल के बर्तन और पूजा की धातु की वस्तुएँ साफ करने के लिए है। मूल और सफेद पाउडर पैक में और खुला मिलता है।',
+  },
+  'bulk-orders': {
+    heading: 'Bulk metal cleaning powder enquiries',
+    seoTitle: 'Bulk Brass & Copper Cleaning Powder Manufacturer',
+    description: 'Request a quote from Shree Dev Industries for Jeevan Jyoti metal shining powder in 1 kg premium packs, smaller packs or loose supply.',
+    sections: [
+      {heading:'Choose retail packs or loose powder',text:'Retailers and distributors can enquire about 30 g, 50 g, 100 g, 150 g, 200 g and 1 kg packs. For loose original or white powder, specify the total weight in kilograms. For packaged orders, share the preferred pack size and number of packs.'},
+      {heading:'What to include in a quote request',text:'Share your business name, delivery city and PIN code, preferred colour and packing, quantity, and intended order date. If you are comparing retail pack sizes, list the quantity you want for each size.'},
+      {heading:'Confirm lead time and delivery',text:'Shree Dev Industries manufactures Jeevan Jyoti in Beawar, Rajasthan. The sales team confirms availability, order terms, freight and delivery timing for your destination.'}
+    ],
+    links:[['See the original pouch, 1 kg pack and loose powder','/#packing'],['Contact the manufacturer','/about']],
+    action:['Request a bulk quote','/contact?type=bulk&country=India']
+  },
+  'care/metal-finishes': {
+    heading: 'Can I use cleaning powder on this metal finish?',
+    seoTitle: 'Metal Cleaning Powder for Brass, Copper & Coated Utensils',
+    description: 'Check whether your brass or copper utensil, diya or puja article has bare metal, lacquer, plating or kalai before using polishing powder.',
+    sections: [
+      {heading:'Plain brass or copper',text:'For an item whose maker allows polishing, follow the Jeevan Jyoti pack directions. Work gently and rinse the treated surface with clean water as directed.'},
+      {heading:'Lacquer, paint and plating',text:'A decorative coating or thin plating can change how the article should be cleaned. Use the article maker’s instructions and ask them before applying a polishing powder.'},
+      {heading:'Kalai and surfaces that touch food or water',text:'The inside of a copper or brass vessel may have a tin lining or another finish. Follow the vessel maker’s instructions for the inside surface. Check the outside separately.'},
+      {heading:'Antique or unknown finishes',text:'If you are unsure about a piece’s finish or want to preserve its patina, ask the maker or a specialist before cleaning it.'}
+    ],
+    links:[['Brass diya and puja care','/care/brass-diya'],['Copper lota care','/care/copper-lota']],
+    action:['Ask about your metal article','/contact?type=question']
   },
   'care/brass-diya': {
-    heading: 'How to clean a brass diya',
-    description: 'A short Jeevan Jyoti care guide for brass diyas and other brass puja items, with tips for checking the finish and rinsing the piece.',
+    heading: 'How to clean a brass diya and puja utensils',
+    description: 'Learn how to clean a brass diya, puja thali, bell or kalash and when to check for plating, lacquer or a painted finish.',
     sections: [
       {heading:'Let the diya cool',text:'Remove the wick and any leftover oil once the diya is cool. Look for a coating, painted decoration or an antique finish before choosing a cleaner.'},
       {heading:'Follow the pack directions',text:'For a suitable uncoated brass surface, apply Jeevan Jyoti as directed on the pouch and rub gently. Check with the maker first if the finish is unfamiliar or delicate.'},
       {heading:'Rinse with clean water',text:'Wash away any remaining powder as directed. Let the diya dry before adding fresh oil and a wick.'}
     ],
-    links:[['Watch the brass puja metalware film','/watch/brass-pooja-metalware'],['See the cleaning powder','/product']]
+    links:[['Check which metal finishes you can clean','/care/metal-finishes'],['See the cleaning powder','/#product']]
   },
   'care/copper-lota': {
     heading: 'How to clean a copper lota',
@@ -28,19 +50,7 @@ export const pages: Record<string, Content> = {
       {heading:'Rub gently where suitable',text:'Use Jeevan Jyoti only on surfaces covered by the pack instructions. Apply it as directed and use light pressure. Ask the vessel maker before cleaning a delicate or decorative finish.'},
       {heading:'Rinse thoroughly',text:'Wash the treated surface with clean water as directed on the label so powder residue is removed.'}
     ],
-    links:[['Watch a copper vessel being shaped','/watch/hammered-copperware'],['See the cleaning powder','/product']]
-  },
-  'watch/brass-pooja-metalware': {
-    heading: 'Brass puja metalware',
-    description: 'A short film showing engraved brass-toned puja vessels and spoons arranged on a traditional tray.',
-    video: {file:'/assets/media/brass-pooja-metalware.mp4',poster:'/assets/images/brass-pooja-metalware.jpg'},
-    links: [['Read the brass diya care guide','/care/brass-diya']]
-  },
-  'watch/hammered-copperware': {
-    heading: 'Hammered copperware',
-    description: 'A short close-up film of copper vessels and a metalworker shaping a piece by hand.',
-    video: {file:'/assets/media/hammered-copperware.mp4',poster:'/assets/images/hammered-copperware.jpg'},
-    links: [['Read the copper lota care guide','/care/copper-lota']]
+    links:[['Check which metal finishes you can clean','/care/metal-finishes'],['See the cleaning powder','/#product']]
   },
   about: {
     heading: 'Shree Dev Industries',
@@ -52,6 +62,12 @@ export const pages: Record<string, Content> = {
     heading: 'Enquiry privacy',
     description: 'Shree Dev Industries uses the information you submit to respond, prepare quotes and track order follow-up.',
     details: ['Authorized sales staff can review your contact details, requirement and follow-up records. If you contact us through WhatsApp or pay using Razorpay, those services handle information under their own terms.', 'Email shreedevbwr@gmail.com to request a correction or deletion.']
+  },
+  'hi/thanks': {
+    lang: 'hi',
+    heading: 'आपकी पूछताछ मिल गई है',
+    description: 'श्री देव इंडस्ट्रीज़ आपके दिए हुए संपर्क विवरण पर आपसे बात करेगी।',
+    action: ['मुख्य पृष्ठ पर लौटें','/hi']
   },
   thanks: {
     heading: 'Enquiry received',
