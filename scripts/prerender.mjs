@@ -25,11 +25,11 @@ const indexable = path => !['thanks','hi/thanks','404'].includes(path);
 const homeTitle = 'Jeevan Jyoti Metal Shining Powder | Made in Beawar';
 const homeDescription = 'Metal shining powder for brass and copper, made by Shree Dev Industries in Beawar, Rajasthan. Enquire about retail packs, wholesale orders or loose powder.';
 const organization = { '@type':'Organization', '@id':origin+'/#manufacturer', name:'Shree Dev Industries', url:origin+'/about', logo:origin+'/assets/images/SDI-LOGO.png', telephone:'+919928937111', email:'shreedevbwr@gmail.com', address:{'@type':'PostalAddress',streetAddress:'First Floor, Khasra No. 693/306, Behind Dungari Mata Mandir, Village Mediya, Makreda Road', addressLocality:'Beawar',addressRegion:'Rajasthan',postalCode:'305901',addressCountry:'IN'} };
-const productImages = ['jeevan-jyoti-metal-shining-powder-200g.png','premium-1kg.jpg','loose-powder.jpg']
+const productImages = ['pouch-hero.png','premium-1kg.jpg','loose-powder.jpg']
   .map(file => origin+'/assets/images/'+file);
 const pouchImage = {
   '@type':'ImageObject', '@id':origin+'/#pouch-image', contentUrl:productImages[0],
-  width:370, height:480, caption:'Jeevan Jyoti Metal Shining Powder, original 200 g pouch'
+  width:446, height:510, caption:'Jeevan Jyoti Metal Shining Powder, original 200 g pouch'
 };
 const website = {
   '@type':'WebSite', '@id':origin+'/#website', url:origin+'/',
