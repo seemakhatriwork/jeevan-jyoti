@@ -27,6 +27,15 @@ const homeDescription = 'Metal shining powder for brass and copper, made by Shre
 const organization = { '@type':'Organization', '@id':origin+'/#manufacturer', name:'Shree Dev Industries', url:origin+'/about', logo:origin+'/assets/images/SDI-LOGO.png', telephone:'+919928937111', email:'shreedevbwr@gmail.com', address:{'@type':'PostalAddress',streetAddress:'First Floor, Khasra No. 693/306, Behind Dungari Mata Mandir, Village Mediya, Makreda Road', addressLocality:'Beawar',addressRegion:'Rajasthan',postalCode:'305901',addressCountry:'IN'} };
 const productImages = ['pouch-hero.png','premium-1kg.jpg','loose-powder.jpg']
   .map(file => origin+'/assets/images/'+file);
+const pouchImage = {
+  '@type':'ImageObject', '@id':origin+'/#pouch-image', contentUrl:productImages[0],
+  width:446, height:510, caption:'Jeevan Jyoti Metal Shining Powder, original 200 g pouch'
+};
+const website = {
+  '@type':'WebSite', '@id':origin+'/#website', url:origin+'/',
+  name:'Jeevan Jyoti Shining Powder', alternateName:'Jeevan Jyoti',
+  publisher:{'@id':organization['@id']}
+};
 for (const path of paths) {
   const url = '/' + path;
   const absolute = origin + (path === 'product' ? '/' : url);
@@ -38,10 +47,12 @@ for (const path of paths) {
   const productInformation = {
     '@type':'WebPage', '@id':absolute+'#webpage', name:page?.heading || 'Jeevan Jyoti Shining Powder',
     url:absolute, description, inLanguage:lang, image:productImages,
+    isPartOf:{'@id':website['@id']},
+    primaryImageOfPage:{'@id':pouchImage['@id']},
     publisher:{'@id':organization['@id']}
   };
   const schema = origin && (
-    productPage ? {'@graph':[productInformation,organization]} : path === 'about' ? organization : null
+    productPage ? {'@graph':[website,productInformation,pouchImage,organization]} : path === 'about' ? organization : null
   );
   const title = page ? (page.seoTitle || page.heading) + ' | Jeevan Jyoti' :
     path === 'hi/contact' ? 'उत्पाद और ऑर्डर संबंधी पूछताछ | जीवन ज्योति' :
@@ -50,7 +61,7 @@ for (const path of paths) {
     ['contact', 'hi/contact'].includes(path) ? [['en', '/contact'], ['hi', '/hi/contact'], ['x-default', '/contact']] : [];
   const alternateTags = alternates.map(([language, href]) => `<link rel="alternate" hreflang="${language}" href="${escape(origin+href)}">`).join('');
   const tags = (origin && indexable(path)
-    ? `<link rel="canonical" href="${escape(absolute)}">${alternateTags}<meta property="og:url" content="${escape(absolute)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:image" content="${escape(origin+'/assets/images/pouch-hero.png')}"><meta name="twitter:card" content="summary_large_image">`
+    ? `<link rel="canonical" href="${escape(absolute)}">${alternateTags}<meta property="og:url" content="${escape(absolute)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:image" content="${escape(productImages[0])}"><meta name="twitter:card" content="summary_large_image">`
     : '<meta name="robots" content="noindex,nofollow">') +
     (schema ? '<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org', ...schema}).replaceAll('<','\\u003c') + '</script>' : '');
   const document = template.replace(/(<html\b[^>]*\blang=)"en"/, `$1"${lang}"`)
