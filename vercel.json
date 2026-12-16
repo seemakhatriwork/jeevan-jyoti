@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/enquiries",
-      "destination": "https://refusal-companion-reconcile.ngrok-free.dev/api/enquiries"
+      "destination": "https://jeevan-jyoti-admin-os.vercel.app/api/enquiries"
     }
   ]
 }
