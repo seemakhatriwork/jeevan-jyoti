@@ -18,6 +18,8 @@ export function rememberCampaign(document: Document, source: string): string {
 export function searchReferral(referrer: string): string {
   try {
     const host = new URL(referrer).hostname;
+    // A referring domain alone cannot distinguish paid clicks from organic traffic.
+    if (/^(www[.])?google[.](com|co[.]in)$/.test(host)) return 'Google / referral';
     if (host === 'chatgpt.com' || host === 'chat.openai.com') return 'ChatGPT / referral';
     if (host === 'gemini.google.com') return 'Gemini / referral';
     if (host === 'copilot.microsoft.com') return 'Copilot / referral';

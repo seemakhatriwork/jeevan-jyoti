@@ -29,12 +29,12 @@
             <option value="" [attr.selected]="powder === '' ? '' : null">{{ hindi ? 'रंग चुनें' : 'Select a colour' }}</option>
             <option *ngFor="let option of powderOptions" [value]="option.value" [attr.selected]="powder === option.value ? '' : null">{{ hindi ? option.hindiLabel : option.label }}</option>
           </select></label>
-          <label>{{ hindi ? 'पैक या खुला पाउडर' : 'Pack size or loose' }}<select name="pack">
+          <label>{{ hindi ? 'पैक या खुला पाउडर' : 'Pack size or loose' }}<select name="pack" #packing (change)="selectedPack = packing.value">
             <option value="" [attr.selected]="pack === '' ? '' : null">{{ hindi ? 'पैक चुनें' : 'Select a packing' }}</option>
             <option *ngFor="let option of packOptions" [value]="option.value" [attr.selected]="pack === option.value ? '' : null">{{ hindi ? option.hindiLabel : option.label }}</option>
           </select></label>
         </div>
-        <label>{{ hindi ? 'मात्रा और इकाई (वैकल्पिक)' : 'Quantity and unit (optional)' }}<input name="quantity" maxlength="100"></label>
+        <label>{{ hindi ? 'मात्रा और इकाई (वैकल्पिक)' : 'Quantity and unit (optional)' }}<input name="quantity" maxlength="100" [value]="singlePack && kind === 'order' && selectedPack === pack ? (hindi ? '1 पैक' : '1 pack') : ''"></label>
       </fieldset>
       <label>
         {{ kind === 'other' ? (hindi ? 'आपको किस चीज़ की जानकारी चाहिए?' : 'What can we help you with?') : (hindi ? 'कुछ और बताना चाहेंगे? (वैकल्पिक)' : 'Anything else you’d like to ask about? (optional)') }}

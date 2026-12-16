@@ -15,6 +15,8 @@ export class ContactComponent {
   readonly powderOptions = powderOptions;
   readonly pack: string;
   readonly powder: string;
+  selectedPack: string;
+  readonly singlePack: boolean;
 
   constructor(route: ActivatedRoute, @Inject(DOCUMENT) document: Document) {
     this.hindi = route.snapshot.data['lang'] === 'hi';
@@ -22,6 +24,8 @@ export class ContactComponent {
     const kind = query.get('type') ?? '';
     this.kind = ['order', 'question', 'bulk', 'other'].includes(kind) ? kind : 'question';
     this.pack = packOptions.find(option => option.value === query.get('pack'))?.value || '';
+    this.selectedPack = this.pack;
+    this.singlePack = this.kind === 'order' && !!this.pack && this.pack !== 'loose' && query.get('single') === '1';
     this.powder = powderOptions.find(option => option.value === query.get('powder'))?.value || '';
     this.country = query.get('country')?.trim().slice(0,80) || '';
     this.source = rememberCampaign(document, campaignSource(query));

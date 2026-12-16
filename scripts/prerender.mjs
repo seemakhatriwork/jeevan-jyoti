@@ -22,8 +22,8 @@ if (origin && !origin.startsWith('https:')) throw new Error('JJ_PUBLIC_ORIGIN mu
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const paths = ['', 'product', 'contact', 'hi/contact', ...Object.keys(contentPages), '404'];
 const indexable = path => !['thanks','hi/thanks','404'].includes(path);
-const homeTitle = 'Jeevan Jyoti Metal Shining Powder | Made in Beawar';
-const homeDescription = 'Metal shining powder for brass and copper, made by Shree Dev Industries in Beawar, Rajasthan. Enquire about retail packs, wholesale orders or loose powder.';
+const homeTitle = 'Jeevan Jyoti Shining Powder | Brass & Copper Cleaning Powder';
+const homeDescription = 'Choose Jeevan Jyoti brass and copper cleaning powder for utensils and puja items. Ask about the price of one pack, from 30 g to 1 kg, or request a bulk quote.';
 const organization = { '@type':'Organization', '@id':origin+'/#manufacturer', name:'Shree Dev Industries', url:origin+'/about', logo:origin+'/assets/images/SDI-LOGO.png', telephone:'+919928937111', email:'shreedevbwr@gmail.com', address:{'@type':'PostalAddress',streetAddress:'First Floor, Khasra No. 693/306, Behind Dungari Mata Mandir, Village Mediya, Makreda Road', addressLocality:'Beawar',addressRegion:'Rajasthan',postalCode:'305901',addressCountry:'IN'} };
 const productImages = ['pouch-hero.png','premium-1kg.jpg','loose-powder.jpg']
   .map(file => origin+'/assets/images/'+file);
@@ -52,7 +52,7 @@ for (const path of paths) {
     publisher:{'@id':organization['@id']}
   };
   const schema = origin && (
-    productPage ? {'@graph':[website,productInformation,pouchImage,organization]} : path === 'about' ? organization : null
+    productPage || path === 'bulk-orders' ? {'@graph':[website,productInformation,pouchImage,organization]} : path === 'about' ? organization : null
   );
   const title = page ? (page.seoTitle || page.heading) + ' | Jeevan Jyoti' :
     path === 'hi/contact' ? 'उत्पाद और ऑर्डर संबंधी पूछताछ | जीवन ज्योति' :

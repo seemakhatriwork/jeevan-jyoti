@@ -4,8 +4,8 @@
     <div>
       <p class="label">Shree Dev Industries · Beawar, Rajasthan</p>
       <h1 id="hero-title">Jeevan Jyoti<br>Shining Powder</h1>
-      <p class="hero-description">Metal shining powder for brass and copper utensils, puja articles and other suitable metal surfaces. Shree Dev Industries makes Jeevan Jyoti in Beawar, Rajasthan, and takes enquiries for retail packs, wholesale orders and loose powder.</p>
-      <div class="actions"><a class="button" routerLink="/" fragment="packing">Explore pack sizes</a><a class="text-link" href="/bulk-orders">Get a wholesale quote</a></div>
+      <p class="hero-description">Clean and polish brass and copper utensils, diyas and puja thalis with Jeevan Jyoti metal shining powder. Made by Shree Dev Industries in Beawar, India.</p>
+      <div class="actions"><a class="button" routerLink="/" fragment="packing">Ask for a pack price</a><a class="text-link" href="/bulk-orders">Get a wholesale quote</a></div>
     </div>
     <div class="hero-products">
       <figure class="hero-product">
@@ -25,21 +25,21 @@
 </section>
 
 <section id="packing" class="wrap section" aria-labelledby="packing-title">
-  <h2 id="packing-title">Available packings</h2>
-  <p class="intro">Choose a pack size or loose powder. Both the original and white powder are available packed and loose. Ask sales to confirm white pack sizes for your order.</p>
+  <h2 id="packing-title">Brass and copper cleaning powder pack sizes</h2>
+  <p class="intro">Need just one pack? Choose a size below and share your PIN code to ask about the price, availability and delivery charge. For loose powder, tell us the weight you need in kilograms.</p>
 
   <ul class="pack-sizes" aria-label="Pack sizes and loose powder">
-    <li *ngFor="let option of packOptions"><a [href]="'/contact?type=order&pack=' + option.value">{{ option.label }}</a></li>
+    <li *ngFor="let option of packOptions"><a [href]="'/contact?type=order&pack=' + option.value + (option.value === 'loose' ? '' : '&single=1')">{{ option.label }}</a></li>
   </ul>
 
   <div class="pack-gallery">
     <article class="pack-card">
       <div class="pack-photo pouch-photo"><img src="/assets/images/pouch-hero.png" alt="Original Jeevan Jyoti 200 g pouch" width="446" height="510" loading="lazy"></div>
-      <div class="pack-copy"><h3>Original 200 g pack</h3><a class="text-link" href="/contact?type=order&amp;powder=original&amp;pack=200g">Enquire about the 200 g pack</a></div>
+      <div class="pack-copy"><h3>Original 200 g pack</h3><a class="text-link" href="/contact?type=order&amp;powder=original&amp;pack=200g&amp;single=1">Ask for the 200 g price</a></div>
     </article>
     <article class="pack-card">
       <div class="pack-photo premium-photo"><img src="/assets/images/premium-1kg.jpg" alt="Jeevan Jyoti 1 kg premium pack with a gold top" width="1100" height="825" loading="lazy"></div>
-      <div class="pack-copy"><h3>1 kg premium pack</h3><a class="text-link" href="/contact?type=order&amp;pack=1kg">Enquire about the 1 kg pack</a></div>
+      <div class="pack-copy"><h3>1 kg premium pack</h3><a class="text-link" href="/contact?type=order&amp;pack=1kg&amp;single=1">Ask for the 1 kg price</a></div>
     </article>
     <article class="pack-card">
       <div class="pack-photo loose-photo"><img src="/assets/images/loose-powder.jpg" alt="Loose original Jeevan Jyoti powder, pink in colour" width="1280" height="936" loading="lazy"></div>
@@ -52,7 +52,7 @@
     <dl>
       <div><dt>Original powder</dt><dd>Pink in colour. Choose a listed pack size or request loose powder by weight.</dd></div>
       <div><dt>White powder</dt><dd>Available packed and loose. Ask sales which white pack sizes are available for your order.</dd></div>
-      <div><dt>Manufacturer</dt><dd><a href="/about">Shree Dev Industries</a>, Beawar, Rajasthan, India.</dd></div>
+      <div><dt>Manufacturer</dt><dd><a href="/about">Shree Dev Industries</a> in Beawar, Rajasthan, India.</dd></div>
       <div><dt>Prices and delivery</dt><dd>Request a quote with your quantity and delivery PIN code. Sales confirms the price, stock and delivery options for your order.</dd></div>
     </dl>
     <div class="actions">
@@ -92,7 +92,7 @@
       <div>
         <p class="label">श्री देव इंडस्ट्रीज़ · ब्यावर, राजस्थान</p>
         <h1 id="hero-title">जीवन ज्योति<br>शाइनिंग पाउडर</h1>
-        <p class="hero-description">तांबे और पीतल के बर्तन, दीये और पूजा की धातु की वस्तुएँ साफ करने का पाउडर। गुलाबी और सफ़ेद, दोनों विकल्प पैक में और खुले मिलते हैं।</p>
+        <p class="hero-description">तांबे और पीतल के बर्तन, दीये और पूजा की थाली चमकाने का पाउडर। श्री देव इंडस्ट्रीज़ इसे ब्यावर, राजस्थान में बनाती है।</p>
         <div class="actions"><a class="button" routerLink="/hi" fragment="packing">पैक देखें</a><a class="text-link" href="/hi/contact?type=order&amp;country=India">दाम पूछें</a></div>
       </div>
       <div class="hero-products">
@@ -110,9 +110,9 @@
 
   <section id="packing" class="wrap section" lang="hi" aria-labelledby="packing-title">
     <h2 id="packing-title">पैक के आकार और खुला पाउडर</h2>
-    <p class="intro">अपनी ज़रूरत के हिसाब से पैक चुनें। सफ़ेद पाउडर किस आकार में मिल सकता है, यह ऑर्डर से पहले हमसे पूछें।</p>
+    <p class="intro">एक पैक चाहिए? नीचे पैक चुनें और अपने पिन कोड के साथ दाम और डिलीवरी खर्च पूछें। दुकान के लिए थोक भाव जानने के लिए पैक की संख्या या खुले पाउडर का वज़न किलो में बताएं।</p>
     <ul class="pack-sizes" aria-label="पैक के आकार">
-      <li *ngFor="let option of packOptions"><a [href]="'/hi/contact?type=order&country=India&pack=' + option.value">{{ option.hindiLabel }}</a></li>
+      <li *ngFor="let option of packOptions"><a [href]="'/hi/contact?type=order&country=India&pack=' + option.value + (option.value === 'loose' ? '' : '&single=1')">{{ option.hindiLabel }}</a></li>
     </ul>
     <div class="product-facts hindi-packing">
       <img src="/assets/images/premium-1kg.jpg" width="1100" height="825" alt="जीवन ज्योति का 1 किलो प्रीमियम पैक" loading="lazy">
