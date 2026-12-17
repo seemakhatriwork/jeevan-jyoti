@@ -5,7 +5,7 @@
     <a [routerLink]="hindi ? '/hi' : '/'" fragment="product">{{ hindi ? 'उत्पाद' : 'Product' }}</a>
     <a [routerLink]="hindi ? '/hi' : '/'" fragment="packing">{{ hindi ? 'पैक के आकार' : 'Pack sizes' }}</a>
     <a [routerLink]="hindi ? '/hi' : '/'" fragment="use">{{ hindi ? 'इस्तेमाल का तरीका' : 'How to use' }}</a>
-    <a [href]="hindi ? (routerContact ? '/contact' : '/') : (routerContact ? '/hi/contact' : '/hi')" [attr.lang]="hindi ? 'en' : 'hi'">{{ hindi ? 'English' : 'हिन्दी' }}</a>
+    <a [href]="languageLink" [attr.lang]="hindi ? 'en' : 'hi'">{{ hindi ? 'English' : 'हिन्दी' }}</a>
   </nav>
   <a class="button header-cta" [routerLink]="hindi ? '/hi/contact' : '/contact'">{{ hindi ? 'पूछताछ करें' : 'Enquire' }}</a>
 </div></header>
