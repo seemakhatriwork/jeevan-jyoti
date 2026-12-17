@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 export interface Content {
-  comparison?: boolean;
   heading: string;
   seoTitle?: string;
   lang?: string;
@@ -18,7 +17,6 @@ export interface Content {
   template: `<section class="wrap inside section" [attr.lang]="page.lang || null">
     <div><p class="label">Jeevan Jyoti Shining Powder</p><h1>{{page.heading}}</h1>
     <p class="intro">{{page.description}}</p><p *ngFor="let detail of page.details">{{detail}}</p>
-    <app-comparison *ngIf="page.comparison" [hi]="page.lang === 'hi'"></app-comparison>
     <div class="guide-step" *ngFor="let section of page.sections">
       <h2>{{section.heading}}</h2><p>{{section.text}}</p>
     </div>

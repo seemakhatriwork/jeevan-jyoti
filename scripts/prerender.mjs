@@ -52,19 +52,12 @@ for (const path of paths) {
     publisher:{'@id':organization['@id']}
   };
   const schema = origin && (
-    page?.comparison ? {'@graph':[website,{
-      '@type':'WebPage', '@id':absolute+'#webpage', url:absolute, name:page.heading,
-      description, inLanguage:lang, isPartOf:{'@id':website['@id']},
-      publisher:{'@id':organization['@id']},
-      citation:'https://www.pitambari.com/shop/product/pitambari-shining-powder/'
-    },organization]} :
     productPage || path === 'bulk-orders' ? {'@graph':[website,productInformation,pouchImage,organization]} : path === 'about' ? organization : null
   );
   const title = page ? (page.seoTitle || page.heading) + ' | Jeevan Jyoti' :
     path === 'hi/contact' ? 'उत्पाद और ऑर्डर संबंधी पूछताछ | जीवन ज्योति' :
     path === 'contact' ? 'Order and Product Enquiries | Jeevan Jyoti' : homeTitle;
-  const alternates = page?.comparison ? [['en','/pitambari-alternative'],['hi','/hi/pitambari-alternative'],['x-default','/pitambari-alternative']] :
-    productPage ? [['en', '/'], ['hi', '/hi'], ['x-default', '/']] :
+  const alternates = productPage ? [['en', '/'], ['hi', '/hi'], ['x-default', '/']] :
     ['contact', 'hi/contact'].includes(path) ? [['en', '/contact'], ['hi', '/hi/contact'], ['x-default', '/contact']] : [];
   const alternateTags = alternates.map(([language, href]) => `<link rel="alternate" hreflang="${language}" href="${escape(origin+href)}">`).join('');
   const tags = (origin && indexable(path)

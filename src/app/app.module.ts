@@ -1,4 +1,3 @@
-import { ComparisonComponent } from './pages/comparison.component';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
@@ -8,7 +7,7 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { ContentComponent } from './pages/content.component';
 
 @NgModule({
-  declarations:[AppComponent, HomeComponent, ContactComponent, ContentComponent, ComparisonComponent],
+  declarations:[AppComponent, HomeComponent, ContactComponent, ContentComponent],
   imports:[BrowserModule, AppRoutingModule],
   bootstrap:[AppComponent]
 })

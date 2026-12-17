@@ -7,32 +7,6 @@ export const pages: Record<string, Content> = {
     seoTitle: 'तांबा पीतल साफ करने का पाउडर',
     description: 'तांबे और पीतल के बर्तन चमकाने के लिए जीवन ज्योति शाइनिंग पाउडर। 30 ग्राम से 1 किलो तक के पैक का दाम या खुले पाउडर का थोक भाव पूछें।',
   },
-  'pitambari-alternative': {
-    comparison: true,
-    heading: 'Jeevan Jyoti vs Pitambari Shining Powder',
-    seoTitle: 'Pitambari Shining Powder Alternative in India',
-    description: 'Looking for a Pitambari alternative for brass and copper utensils? Compare pack sizes and prices per 100 g, or ask Jeevan Jyoti for a wholesale quote.',
-    sections: [
-      {heading:'Which size should I compare?', text:'For a small trial, Jeevan Jyoti starts at 30 g. If you usually buy a 500 g pouch, two 200 g packs and one 100 g pack give the same total weight. Compare their combined cost, including delivery.'},
-      {heading:'Buying for a puja shop or a utensil store?',text:'Ask for the number of pouches per carton, minimum quantity, price per carton and freight to your PIN code. For loose Jeevan Jyoti powder, ask for the price per kg and specify original pink or white.'},
-      {heading:'Cleaning a brass diya or a copper lota?',text:'Check the finish before choosing a powder. For painted, plated or lacquered items, check the maker’s instructions first. Follow the directions on the pack you choose.'}
-    ],
-    links:[['Ask for a Jeevan Jyoti 200 g price','/contact?type=order&pack=200g&single=1'],['Check the Jeevan Jyoti 1 kg price','/contact?type=order&pack=1kg&single=1'],['Compare wholesale and loose options','/bulk-orders'],['Check metal finishes','/care/metal-finishes']],
-    action:['Request a Jeevan Jyoti bulk quote','/contact?type=bulk&country=India']
-  },
-  'hi/pitambari-alternative': {
-    comparison: true, lang:'hi',
-    heading:'जीवन ज्योति और पीतांबरी शाइनिंग पाउडर की तुलना',
-    seoTitle:'पीतांबरी पाउडर का विकल्प और पैक की तुलना',
-    description:'तांबे और पीतल के बर्तनों के लिए पीतांबरी (Pitambari) का विकल्प खोज रहे हैं? दोनों के पैक देखें, प्रति 100 ग्राम दाम निकालें और जीवन ज्योति का थोक भाव पूछें।',
-    sections:[
-      {heading:'कौन सा पैक लें?',text:'पहली बार आज़माने के लिए जीवन ज्योति का 30 ग्राम का पैक मिलता है। अगर आप 500 ग्राम लेते हैं, तो 200 ग्राम के दो और 100 ग्राम का एक पैक मिलाकर उतना ही वज़न होगा। तुलना करते समय डिलीवरी का खर्च भी जोड़ें।'},
-      {heading:'दुकान के लिए थोक भाव कैसे पूछें?',text:'अपना पिन कोड और ज़रूरत बताकर पूछें कि एक कार्टन में कितने पैक हैं, कम से कम कितना माल लेना होगा और भाड़ा कितना लगेगा। खुले पाउडर के लिए गुलाबी या सफ़ेद रंग बताकर प्रति किलो भाव पूछें।'},
-      {heading:'पीतल का दीया या तांबे का लोटा साफ करना है?',text:'पहले देखें कि बर्तन पर रंग, पॉलिश की परत या कलई तो नहीं है। ऐसी सतह के लिए बर्तन बनाने वाले से सलाह लें और चुने हुए पाउडर के पैक पर दिए निर्देश पढ़ें।'}
-    ],
-    links:[['जीवन ज्योति के 200 ग्राम पैक का दाम पूछें','/hi/contact?type=order&pack=200g&single=1&country=India'],['1 किलो के पैक का दाम पूछें','/hi/contact?type=order&pack=1kg&single=1&country=India'],['सभी पैक देखें','/hi#packing']],
-    action:['जीवन ज्योति का थोक भाव पूछें','/hi/contact?type=bulk&country=India']
-  },
   'bulk-orders': {
     heading: 'Wholesale metal shining powder for shops and distributors',
     seoTitle: 'Wholesale Brass & Copper Cleaning Powder',
@@ -44,7 +18,7 @@ export const pages: Record<string, Content> = {
       {heading:'Example enquiry for a puja supply shop',text:'“I run a shop in Jaipur, PIN 302001. Please quote for 24 original 100 g pouches and 12 original 200 g pouches. What is the minimum order for each size, and is delivery included?”'},
       {heading:'Ordering from outside India?',text:'Send the destination country, city, postal code and quantity. Ask our team to confirm whether supply to your location is possible before you place an order.'}
     ],
-    links:[['Compare Jeevan Jyoti and Pitambari pack sizes','/pitambari-alternative'],['Request a loose powder price per kg','/contact?type=bulk&pack=loose'],['Check the price of one pack','/#packing'],['Meet the metal shining powder manufacturer','/about']],
+    links:[['Request a loose powder price per kg','/contact?type=bulk&pack=loose'],['Check the price of one pack','/#packing'],['Meet the metal shining powder manufacturer','/about']],
     action:['Request a wholesale quote','/contact?type=bulk']
   },
   'care/metal-finishes': {

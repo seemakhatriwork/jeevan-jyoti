@@ -13,12 +13,7 @@ export class AppComponent {
 
   get hindi(): boolean { return /^\/hi(?:[/?#]|$)/.test(this.router.url); }
 
-  get languageLink(): string {
-    const path = this.router.url.split(/[?#]/)[0].replace(/^\/hi(\/|$)/, '/');
-    const paired = ['/contact','/pitambari-alternative'].includes(path) ? path : '';
-    return this.hindi ? paired || '/' : '/hi' + paired;
-  }
-
+  get routerContact(): boolean { return /^\/(?:hi\/)?contact(?:[?#]|$)/.test(this.router.url); }
 
   constructor(private readonly router: Router, @Inject(DOCUMENT) document: Document, @Inject(PLATFORM_ID) platformId: object) {
     if (!isPlatformBrowser(platformId)) return;
