@@ -4,6 +4,8 @@
   "outputDirectory": "dist/jeevan-jyoti",
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/pitambari-alternative", "destination": "/api/retired" },
+    { "source": "/hi/pitambari-alternative", "destination": "/api/retired" },
     {
       "source": "/api/enquiries",
       "destination": "https://jeevan-jyoti-admin-os.vercel.app/api/enquiries"
